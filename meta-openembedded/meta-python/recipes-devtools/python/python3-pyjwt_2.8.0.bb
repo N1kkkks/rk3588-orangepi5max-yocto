@@ -1,0 +1,34 @@
+SUMMARY = "JSON Web Token implementation in Python"
+DESCRIPTION = "A Python implementation of JSON Web Token draft 32.\
+ Original implementation was written by https://github.com/progrium"
+HOMEPAGE = "http://github.com/jpadilla/pyjwt"
+LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=e4b56d2c9973d8cf54655555be06e551"
+
+SRC_URI += " \
+    file://CVE-2026-32597.patch \
+    file://CVE-2026-48522.patch \
+    file://CVE-2026-48524.patch \
+    file://CVE-2026-48525.patch \
+    file://CVE-2026-48526.patch \
+    file://CVE-2026-102269_p1.patch \
+    file://CVE-2026-102269_p2.patch \
+    file://CVE-2026-102267.patch \
+    file://CVE-2026-102268_CVE-2026-102270.patch \
+    file://CVE-2026-102271.patch \
+    file://CVE-2026-101917.patch \
+    file://CVE-2026-102275.patch \
+    file://CVE-2026-101918_p1.patch \
+    file://CVE-2026-101918_p2.patch \
+"
+SRC_URI[sha256sum] = "57e28d156e3d5c10088e0c68abb90bfac3df82b40a71bd0daa20c65ccd5c23de"
+
+PYPI_PACKAGE = "PyJWT"
+inherit pypi setuptools3
+
+RDEPENDS:${PN} = " \
+    python3-json \
+    python3-cryptography \
+"
+
+BBCLASSEXTEND = "native nativesdk"

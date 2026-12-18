@@ -1,0 +1,8 @@
+build-orangepi/tmp/
+build-orangepi/cache/
+build-orangepi/downloads/
+build-orangepi/sstate-cache/
+build-orangepi/bitbake*
+build-orangepi/*.log
+build-orangepi/*.exitcode
+build-orangepi/*.sh

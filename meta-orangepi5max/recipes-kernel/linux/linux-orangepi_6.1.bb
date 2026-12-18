@@ -7,7 +7,7 @@ inherit kernel externalsrc
 
 DEPENDS += "openssl-native lz4-native bc-native"
 
-EXTERNALSRC = "/home/marzarsh/Documents/yocto/linux-orangepi-6.1"
+EXTERNALSRC = "${TOPDIR}/../linux-orangepi-6.1"
 PV = "6.1"
 
 COMPATIBLE_MACHINE = "orangepi-5-plus"
