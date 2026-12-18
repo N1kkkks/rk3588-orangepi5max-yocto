@@ -1,0 +1,27 @@
+arch=arm
+baudrate=1500000
+board=evb_rk3588
+board_name=evb_rk3588
+boot_targets=mmc1 mmc0 nvme scsi usb pxe dhcp spi
+bootcmd=bootflow scan
+bootdelay=2
+cpu=armv8
+fdt_addr_r=0x0a100000
+fdtfile=rockchip/rk3588-orangepi-5-plus.dtb
+fdtoverlay_addr_r=0x02000000
+kernel_addr_r=0x02080000
+kernel_comp_addr_r=0x08000000
+kernel_comp_size=0x2000000
+loadaddr=0xc00800
+mtdids=
+mtdparts=
+partitions=uuid_disk=${uuid_gpt_disk};name=loader1,start=32K,size=4000K,uuid=${uuid_gpt_loader1};name=loader2,start=8MB,size=4MB,uuid=${uuid_gpt_loader2};name=trust,size=4M,uuid=${uuid_gpt_atf};name=boot,size=112M,bootable,uuid=${uuid_gpt_boot};name=rootfs,size=-,uuid=B921B045-1DF0-41C3-AF44-4C6F280D3FAE;
+pxefile_addr_r=0x00e00000
+ramdisk_addr_r=0x0a200000
+script_offset_f=0xffe000
+script_size_f=0x2000
+scriptaddr=0x00c00000
+soc=rk3588
+stderr=serial,vidconsole
+stdout=serial,vidconsole
+vendor=rockchip

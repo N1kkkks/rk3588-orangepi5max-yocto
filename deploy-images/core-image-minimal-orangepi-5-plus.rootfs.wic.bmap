@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<!-- This file contains the block map for an image file, which is basically
+     a list of useful (mapped) block numbers in the image file. In other words,
+     it lists only those blocks which contain data (boot sector, partition
+     table, file-system metadata, files, directories, extents, etc). These
+     blocks have to be copied to the target device. The other blocks do not
+     contain any useful data and do not have to be copied to the target
+     device.
+
+     The block map is an optimization which allows to copy or flash the image
+     to the image quicker than copying of flashing the entire image. This is
+     because with bmap less data is copied: <MappedBlocksCount> blocks instead
+     of <BlocksCount> blocks.
+
+     Besides the machine-readable data, this file contains useful commentaries
+     which contain human-readable information like image size, percentage of
+     mapped data, etc.
+
+     The 'version' attribute is the block map file format version in the
+     'major.minor' format. The version major number is increased whenever an
+     incompatible block map format change is made. The minor number changes
+     in case of minor backward-compatible changes. -->
+
+<bmap version="2.0">
+    <!-- Image size in bytes: 67.8 MiB -->
+    <ImageSize> 71044096 </ImageSize>
+
+    <!-- Size of a block in bytes -->
+    <BlockSize> 4096 </BlockSize>
+
+    <!-- Count of blocks in the image file -->
+    <BlocksCount> 17345 </BlocksCount>
+
+    <!-- Count of mapped blocks: 32.5 MiB or 47.9%    -->
+    <MappedBlocksCount> 8308  </MappedBlocksCount>
+
+    <!-- Type of checksum used in this file -->
+    <ChecksumType> sha256 </ChecksumType>
+
+    <!-- The checksum of this bmap file. When it is calculated, the value of
+         the checksum has to be zero (all ASCII "0" symbols).  -->
+    <BmapFileChecksum> 94821c0f5be4ec16cb21e0de1bb1eb9208679ea4d8271eec72858d40f33f8729 </BmapFileChecksum>
+
+    <!-- The block map which consists of elements which may either be a
+         range of blocks or a single block. The 'chksum' attribute
+         (if present) is the checksum of this blocks range. -->
+    <BlockMap>
+        <Range chksum="6617fb4b9b05d26c7196c329e93e88b8afa51759b91d2c21985091c298ce311f"> 0-4 </Range>
+        <Range chksum="c130df5c9a405441c685cf0d8c4e38321a02a03e48287ffe3a121246abb82f56"> 8-57 </Range>
+        <Range chksum="1a3ee21a88f818929fbc8f4688569f8781f639f2b9c01ddb61397371c7ce4c39"> 2048-2336 </Range>
+        <Range chksum="c0d4b10f8522daaa237c44d771369019b8f97eb0dabc3ea8e035119c0bb9422a"> 4096-4162 </Range>
+        <Range chksum="7af777964f10039d1d204570a0c307fb38024c07aee157b42c81d43427657edd"> 4164-4208 </Range>
+        <Range chksum="58a4ee6f8dbbd9896e5734e74e9fa62e9b70ac375b3b6a653186e24d4617c576"> 4577-6144 </Range>
+        <Range chksum="75e3300a9e05d8f4dc19cb782863004b6a2b0fda94d465de708a5b626ab48213"> 6208-10240 </Range>
+        <Range chksum="b50ea6551a2eec15be8b81e34eb966543463e8f6273d5478be32c57994771937"> 10304-12520 </Range>
+        <Range chksum="29b2512df1304155890d3ec3bb5509dbf47785dc438db4eb07fc7f65ea8b943b"> 14336 </Range>
+        <Range chksum="756fe035159fa30b030ee26438d739e20254fc6efca4acee5ad16aaf80f6a86e"> 17312-17344 </Range>
+    </BlockMap>
+</bmap>
