@@ -27,6 +27,8 @@ do_configure:append() {
         --enable FONT_SUPPORT \
         --enable FONTS \
         --enable FONT_8x16 \
+        --enable NET_VENDOR_REALTEK \
+        --enable R8125 \
         --disable FIQ_DEBUGGER
     oe_runmake -C ${S} O=${B} olddefconfig
 }
